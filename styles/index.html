@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controle de Estoque</title>
+    <link rel="stylesheet" href="/styles/estilo.css">
+</head>
+
+<body>
+
+    <main class="app-shell">
+
+        <header class="app-header">
+            <div>
+                <p class="eyebrow">Gestão operacional</p>
+                <h1>Controle de Estoque</h1>
+            </div>
+            <span class="status"><span></span>Sistema ativo</span>
+        </header>
+
+        <div class="dashboard">
+
+            <section class="panel movement-panel">
+                <div class="panel-heading">
+                    <div>
+                        <p class="section-label">Movimentação</p>
+                        <h2>Registrar operação</h2>
+                    </div>
+                </div>
+
+                <form onsubmit="event.preventDefault()">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="id">ID da movimentação</label>
+                            <input type="number" id="id" placeholder="Ex.: 101" min="1">
+                        </div>
+
+                        <div class="field">
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo">
+                                <option value="E">Entrada</option>
+                                <option value="S">Saída</option>
+                            </select>
+                        </div>
+
+                        <div class="field field-wide">
+                            <label for="produto">Produto</label>
+                            <input type="text" id="produto" placeholder="Nome do produto">
+                        </div>
+
+                        <div class="field">
+                            <label for="quantidade">Quantidade</label>
+                            <input type="number" id="quantidade" placeholder="0" min="1">
+                        </div>
+
+                        <div class="field">
+                            <label for="responsavel">Responsável</label>
+                            <input type="text" id="responsavel" placeholder="Nome">
+                        </div>
+                    </div>
+
+                    <p id="resultado" class="feedback" aria-live="polite">
+                        As saídas são permitidas apenas quando o estoque possui quantidade suficiente.
+                        Edições e exclusões mantêm o estoque consistente.
+                    </p>
+
+                    <div class="actions primary-actions">
+                        <button type="button" class="button button-primary" onclick="criar()">Cadastrar</button>
+                        <button type="button" class="button" onclick="alterar()">Alterar</button>
+                        <button type="button" class="button button-danger" onclick="deletar()">Excluir</button>
+                    </div>
+
+                    <div class="actions secondary-actions">
+                        <button type="button" class="button button-small" onclick="buscarTodos()">Buscar todas</button>
+                        <button type="button" class="button button-small" onclick="buscarId()">Buscar por ID</button>
+                    </div>
+                </form>
+            </section>
+
+            <aside class="side-column">
+                <section class="panel stock-panel">
+                    <div class="panel-heading stock-heading">
+                        <div>
+                            <p class="section-label">Resumo</p>
+                            <h2>Estoque atual</h2>
+                        </div>
+                        <button type="button" class="refresh-button" onclick="buscarEstoque()" title="Atualizar estoque">↻</button>
+                    </div>
+                    <div id="estoque" class="data-output stock-output">Carregando...</div>
+                </section>
+
+                <section class="panel history-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <p class="section-label">Histórico</p>
+                            <h2>Movimentações</h2>
+                        </div>
+                    </div>
+                    <div id="lista" class="data-output history-output">Nenhum registro carregado.</div>
+                </section>
+            </aside>
+
+        </div>
+
+    </main>
+
+  
+    <script src="/scripts/index.js"></script>
+
+</body>
+
+</html>

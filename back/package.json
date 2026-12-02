@@ -1,0 +1,26 @@
+{
+  "name": "avaliacaodesweb",
+  "version": "1.0.0",
+  "description": "AvaliacaoDesWEB",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest" ,
+    "dev": "node --watch index.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mateusandrade18/AvaliacaoDesWEB.git"
+  },
+  "keywords": [],
+  "author": "mateus luz",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/mateusandrade18/AvaliacaoDesWEB/issues"
+  },
+  "homepage": "https://github.com/mateusandrade18/AvaliacaoDesWEB#readme",
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0"
+  }
+}
